@@ -6,6 +6,9 @@
 #include <behaviors/input_gestures_accel.dtsi>
 #include <behaviors/runtime_macro.dtsi>
 #include <behaviors.dtsi>
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+#include <behaviors/hires_dial.dtsi>
+#endif
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
@@ -616,100 +619,148 @@
         compatible = "zmk,keymap";
 
         // レイヤー0: デフォルト（Windows）
-        // torabo Sレイアウト 44キー
+        // torabo Sレイアウト 44キー + ダイヤル押下 (pos 44)
         // pos: 0-9(Row1), 10-19(Row2), 20-31(Row3, 25/26=inner), 32-43(Row4/thumb)
 
         DEFAULT_WIN {
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+            sensor-bindings = <&hires_dial_scroll 10 1>;
+#endif
             display-name = "DEFAULT_WIN";
             bindings = <
 &kp Q             &kp W        &kp E             &kp R         &kp T                                                        &kp Y            &kp U  &kp I      &kp O          &kp P
 &kp A             &kp S        &kp D             &kp F         &kp G                                                        &kp H            &kp J  &kp K      &lt 10 L       &lt 12 MINUS
 &mt RSHIFT Z      &kp X        &kp C             &kp V         &kp B             &kp LC(N0)                &kp LA(LC(TAB))  &kp N            &kp M  &kp COMMA  &kp PERIOD     &mt RSHIFT SLASH
 &lt 2 LANGUAGE_2  &kp LS(F10)  &mt LEFT_WIN TAB  &kp LEFT_ALT  &mt LCTRL DELETE  &mt LEFT_SHIFT SPACE      &lt 2 ENTER      &lt 4 BACKSPACE  &none  &none      &kp RIGHT_ALT  &lt 6 LANGUAGE_1
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&kp LC(N0)
+#endif
             >;
         };
 
         // レイヤー1: デフォルト（Mac）
 
         DEFAULT_MAC {
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+            sensor-bindings = <&hires_dial_scroll 10 1>;
+#endif
             display-name = "DEFAULT_MAC";
             bindings = <
 &kp Q             &kp W                 &kp E      &kp R         &kp T                                                           &kp Y            &kp U  &kp I      &kp O          &kp P
 &kp A             &kp S                 &kp D      &kp F         &kp G                                                           &kp H            &kp J  &kp K      &lt 11 L       &lt 13 MINUS
 &mt RSHIFT Z      &kp X                 &kp C      &kp V         &kp B                    &kp LG(N0)                &kp LA(TAB)  &kp N            &kp M  &kp COMMA  &kp PERIOD     &mt RSHIFT SLASH
 &lt 3 LANGUAGE_2  &kp LC(LEFT_COMMAND)  &kp LCTRL  &kp LEFT_ALT  &mt LEFT_COMMAND DELETE  &mt LEFT_SHIFT SPACE      &lt 3 ENTER  &lt 5 BACKSPACE  &none  &none      &kp RIGHT_ALT  &lt 7 LANGUAGE_1
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&kp LG(N0)
+#endif
             >;
         };
 
         // レイヤー2: 数字（Windows）
 
         NUM_WIN {
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+            sensor-bindings = <&hires_dial_hscroll 10 1>;
+#endif
             display-name = "NUM_WIN";
             bindings = <
 &sys_reset    &kp NUMBER_7  &kp NUMBER_8      &kp NUMBER_9      &none                                                      &kp LG(LS(LEFT))  &kp LG(DOWN)   &kp LG(UP_ARROW)  &kp LG(LS(RIGHT))  &kp LG(TAB)
 &none         &kp NUMBER_4  &kp NUMBER_5      &kp NUMBER_6      &none                                                      &kp LEFT          &kp DOWN       &kp UP            &kp RIGHT          &kp LS(EQUAL)
 &kp NUMBER_0  &kp NUMBER_1  &kp NUMBER_2      &kp NUMBER_3      &none                 &kp LESS_THAN      &kp GREATER_THAN  &kp HOME          &kp PAGE_DOWN  &kp PAGE_UP       &kp END            &kp ASTERISK
 &mo 9         &trans        &kp LS(LEFT_WIN)  &kp LS(LEFT_ALT)  &kp LS(LEFT_CONTROL)  &trans             &trans            &trans            &none          &none             &none              &mo 9
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&kp LESS_THAN
+#endif
             >;
         };
 
         // レイヤー3: 数字（Mac）
 
         NUM_MAC {
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+            sensor-bindings = <&hires_dial_hscroll 10 1>;
+#endif
             display-name = "NUM_MAC";
             bindings = <
 &sys_reset  &kp N7                  &kp N8                &kp N9            &none                                                  &kp LC(LA(LG(LEFT)))  &kp LC(DOWN)  &kp LC(UP_ARROW)  &kp LC(LA(LG(RIGHT)))  &kp LC(LA(ENTER))
 &none       &kp N4                  &kp N5                &kp N6            &none                                                  &kp LEFT              &kp DOWN      &kp UP            &kp RIGHT              &kp LS(EQUAL)
 &kp N0      &kp N1                  &kp N2                &kp N3            &none             &kp LESS_THAN      &kp GREATER_THAN  &kp LG(LEFT)          &kp LG(DOWN)  &kp LG(UP)        &kp LG(RIGHT)          &kp ASTERISK
 &mo 9       &kp LC(LG(LEFT_SHIFT))  &kp LS(LEFT_CONTROL)  &kp LS(LEFT_ALT)  &kp LS(LEFT_GUI)  &trans             &trans            &trans                &none         &none             &none                  &mo 9
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&kp LESS_THAN
+#endif
             >;
         };
 
         // レイヤー4: 記号（Windows）
 
         SYMBOL_WIN {
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+            sensor-bindings = <&hires_dial_encoder C_VOLUME_UP C_VOLUME_DOWN>;
+#endif
             display-name = "SYMBOL_WIN";
             bindings = <
 &kp SQT      &kp DOUBLE_QUOTES  &kp EXCLAMATION   &kp QUESTION      &kp TILDE                                              &kp BACKSLASH  &kp LEFT_BRACE        &kp RIGHT_BRACE        &trans    &kp PERCENT
 &kp AT_SIGN  &kp SEMICOLON      &kp DOLLAR        &kp LESS_THAN     &kp GREATER_THAN                                       &kp HASH       &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp PIPE  &kp EQUAL
 &trans       &kp ASTERISK       &kp COLON         &kp CARET         &kp GRAVE         &kp LEFT_BRACE      &kp RIGHT_BRACE  &kp AMPERSAND  &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &trans    &trans
 &trans       &trans             &kp LS(LEFT_GUI)  &kp LS(LEFT_ALT)  &kp LS(LCTRL)     &trans              &trans           &trans         &trans                &none                  &none     &none
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&kp LEFT_BRACE
+#endif
             >;
         };
 
         // レイヤー5: 記号（Mac）
 
         SYMBOL_MAC {
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+            sensor-bindings = <&hires_dial_encoder C_VOLUME_UP C_VOLUME_DOWN>;
+#endif
             display-name = "SYMBOL_MAC";
             bindings = <
 &kp SQT      &kp DOUBLE_QUOTES  &kp EXCLAMATION  &kp QUESTION      &kp TILDE                                              &kp BACKSLASH  &kp LEFT_BRACE        &kp RIGHT_BRACE        &trans    &kp PERCENT
 &kp AT_SIGN  &kp SEMICOLON      &kp DOLLAR       &kp LESS_THAN     &kp GREATER_THAN                                       &kp HASH       &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp PIPE  &kp EQUAL
 &trans       &kp ASTERISK       &kp COLON        &kp CARET         &kp GRAVE         &kp LEFT_BRACE      &kp RIGHT_BRACE  &kp AMPERSAND  &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &trans    &trans
 &trans       &trans             &kp LS(LCTRL)    &kp LS(LEFT_ALT)  &kp LS(LEFT_GUI)  &trans              &trans           &trans         &trans                &none                  &none     &none
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&kp LEFT_BRACE
+#endif
             >;
         };
 
         // レイヤー6: ファンクション+スクロール（Windows）
 
         FUNC_SCROLL_WIN {
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+            sensor-bindings = <&hires_dial_encoder C_BRIGHTNESS_INC C_BRIGHTNESS_DEC>;
+#endif
             display-name = "FUNC_SCROLL_WIN";
             bindings = <
 &kp F12  &kp F7      &kp F8  &kp F9  &none                                            &none   &kp LC(PAGE_UP)  &kp LC(PAGE_DOWN)  &none  &kp LS(LG(S))
 &kp F11  &kp F4      &kp F5  &kp F6  &none                                            &none   &kp LS(LC(TAB))  &kp LC(TAB)        &none  &none
 &kp F10  &kp LC(F1)  &kp F2  &kp F3  &none   &kp LEFT_BRACKET      &kp RIGHT_BRACKET  &none   &kp LA(LEFT)     &kp LA(RIGHT)      &none  &none
 &trans   &trans      &trans  &trans  &trans  &trans                &trans             &trans  &trans           &none              &none  &none
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&kp LEFT_BRACKET
+#endif
             >;
         };
 
         // レイヤー7: ファンクション+スクロール（Mac）
 
         FUNC_SCROLL_MAC {
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+            sensor-bindings = <&hires_dial_encoder C_BRIGHTNESS_INC C_BRIGHTNESS_DEC>;
+#endif
             display-name = "FUNC_SCROLL_MAC";
             bindings = <
 &kp F12  &kp F7      &kp F8  &kp F9  &none                                            &none   &kp LG(PAGE_UP)  &kp LG(PAGE_DOWN)  &none  &kp LS(LG(NUMBER_4))
 &kp F11  &kp F4      &kp F5  &kp F6  &none                                            &none   &kp LS(LC(TAB))  &kp LC(TAB)        &none  &none
 &kp F10  &kp LG(F1)  &kp F2  &kp F3  &none   &kp LEFT_BRACKET      &kp RIGHT_BRACKET  &none   &kp LG(LEFT)     &kp LG(RIGHT)      &none  &none
 &trans   &trans      &trans  &trans  &trans  &trans                &trans             &trans  &trans           &none              &none  &none
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&kp LEFT_BRACKET
+#endif
             >;
         };
 
@@ -722,6 +773,9 @@
 &trans  &trans  &trans  &trans  &trans                      &trans  &mkp MB1  &mkp MB2  &trans    &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans    &mkp MB1  &mkp MB2  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &none     &none     &trans    &trans
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&trans
+#endif
             >;
         };
 
@@ -734,54 +788,81 @@
 &trans  &trans  &trans  &trans  &trans                              &bt0_win              &bt1_mac              &bt2_iPad   &bt3_iPhone        &bt4_iPadMini
 &trans  &trans  &trans  &trans  &trans  &trans      &bt BT_CLR_ALL  &trans                &trans                &trans      &trans             &bt BT_CLR
 &trans  &trans  &trans  &trans  &trans  &trans      &out OUT_TOG    &trans                &none                 &none       &studio_unlock     &trans
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&trans
+#endif
             >;
         };
 
         // レイヤー10: 縦スクロール（Windows）
 
         SCROLL_VER_WIN {
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+            sensor-bindings = <&hires_dial_scroll 10 1>;
+#endif
             display-name = "SCROLL_VER_WIN";
             bindings = <
 &kp F12  &kp F7      &kp F8  &kp F9  &trans                                           &none   &kp LC(PAGE_UP)  &kp LC(PAGE_DOWN)  &trans  &kp LS(LG(S))
 &kp F11  &kp F4      &kp F5  &kp F6  &trans                                           &trans  &kp LS(LC(TAB))  &kp LC(TAB)        &trans  &trans
 &kp F10  &kp LC(F1)  &kp F2  &kp F3  &trans  &kp LEFT_BRACKET      &kp RIGHT_BRACKET  &trans  &kp LA(LEFT)     &kp LA(RIGHT)      &trans  &trans
 &trans   &trans      &trans  &trans  &trans  &trans                &trans             &trans  &none            &none              &trans  &trans
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&kp LEFT_BRACKET
+#endif
             >;
         };
 
         // レイヤー11: 縦スクロール（Mac）
 
         SCROLL_VER_MAC {
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+            sensor-bindings = <&hires_dial_scroll 10 1>;
+#endif
             display-name = "SCROLL_VER_MAC";
             bindings = <
 &kp F12  &kp F7      &kp F8  &kp F9  &trans                                           &none   &kp LG(PAGE_UP)  &kp LG(PAGE_DOWN)  &none   &kp LS(LG(NUMBER_4))
 &kp F11  &kp F4      &kp F5  &kp F6  &trans                                           &trans  &kp LS(LC(TAB))  &kp LC(TAB)        &trans  &trans
 &kp F10  &kp LG(F1)  &kp F2  &kp F3  &trans  &kp LEFT_BRACKET      &kp RIGHT_BRACKET  &trans  &kp LG(LEFT)     &kp LG(RIGHT)      &trans  &trans
 &trans   &trans      &trans  &trans  &trans  &trans                &trans             &trans  &none            &none              &trans  &trans
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&kp LEFT_BRACKET
+#endif
             >;
         };
 
         // レイヤー12: 横スクロール（Windows）
 
         SCROLL_HOR_WIN {
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+            sensor-bindings = <&hires_dial_hscroll 10 1>;
+#endif
             display-name = "SCROLL_HOR_WIN";
             bindings = <
 &kp F12  &kp F7      &kp F8  &kp F9  &trans                                           &none   &kp LC(PAGE_UP)  &kp LC(PAGE_DOWN)  &trans  &kp LS(LG(S))
 &kp F11  &kp F4      &kp F5  &kp F6  &trans                                           &trans  &kp LS(LC(TAB))  &kp LC(TAB)        &trans  &trans
 &kp F10  &kp LC(F1)  &kp F2  &kp F3  &trans  &kp LEFT_BRACKET      &kp RIGHT_BRACKET  &trans  &kp LA(LEFT)     &kp LA(RIGHT)      &trans  &trans
 &trans   &trans      &trans  &trans  &trans  &trans                &trans             &trans  &none            &none              &trans  &trans
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&kp LEFT_BRACKET
+#endif
             >;
         };
 
         // レイヤー13: 横スクロール（Mac）
 
         SCROLL_HOR_MAC {
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+            sensor-bindings = <&hires_dial_hscroll 10 1>;
+#endif
             display-name = "SCROLL_HOR_MAC";
             bindings = <
 &kp F12  &kp F7      &kp F8  &kp F9  &trans                                           &none   &kp LG(PAGE_UP)  &kp LG(PAGE_DOWN)  &none   &kp LS(LG(NUMBER_4))
 &kp F11  &kp F4      &kp F5  &kp F6  &trans                                           &trans  &kp LS(LC(TAB))  &kp LC(TAB)        &trans  &trans
 &kp F10  &kp LG(F1)  &kp F2  &kp F3  &trans  &kp LEFT_BRACKET      &kp RIGHT_BRACKET  &trans  &kp LG(LEFT)     &kp LG(RIGHT)      &trans  &trans
 &trans   &trans      &trans  &trans  &trans  &trans                &trans             &trans  &none            &none              &trans  &trans
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&kp LEFT_BRACKET
+#endif
             >;
         };
 
@@ -794,6 +875,9 @@
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &none   &none   &trans  &trans
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&trans
+#endif
             >;
         };
 
@@ -806,6 +890,9 @@
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &none   &none   &trans  &trans
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&trans
+#endif
             >;
         };
 
@@ -819,6 +906,9 @@
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &none   &none   &trans  &trans
+#ifdef TORABO_TSUKI_LP_INPUT_HIRES_DIAL
+&trans
+#endif
             >;
         };
     };

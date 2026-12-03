@@ -28,6 +28,9 @@ manifest:
     - name: zmk-feature-status-led
       remote: sekigon-gonnoc
       revision: main
+    - name: zmk-driver-hires-dial
+      remote: sekigon-gonnoc
+      revision: 353a21964a2f6df1de128ca6e71ec63518729ab7
     - name: zmk-driver-paw3222
       remote: sekigon-gonnoc
       revision: torabo-tsuki
