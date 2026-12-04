@@ -11,14 +11,22 @@
         triggers-per-rotation = <20>;
     };
 
+    dial_windows_scroll: dial_windows_scroll {
+        compatible = "zmk,input-processor-ble-scroll-invert";
+        #input-processor-cells = <0>;
+        profile-index = <0>; /* bt0_win */
+    };
+
     hires_dial_scroll_listener {
         compatible = "zmk,input-listener";
         device = <&hires_dial_scroll>;
+        input-processors = <&dial_windows_scroll>;
     };
 
     hires_dial_hscroll_listener {
         compatible = "zmk,input-listener";
         device = <&hires_dial_hscroll>;
+        input-processors = <&dial_windows_scroll>;
     };
 };
 

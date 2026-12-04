@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+
+description: Invert wheel events sent to a specific Bluetooth profile
+compatible: "zmk,input-processor-ble-scroll-invert"
+include: ip_zero_param.yaml
+
+properties:
+  profile-index:
+    type: int
+    required: true
+    description: Zero-based ZMK Bluetooth profile index
